@@ -1,0 +1,40 @@
+# Una cuenta por equipo, con el rol edit solo en su namespace
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: desarrollador
+  namespace: equipo-web
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: desarrollador-edit
+  namespace: equipo-web
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+subjects:
+  - kind: ServiceAccount
+    name: desarrollador
+    namespace: equipo-web
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: desarrollador
+  namespace: equipo-api
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: desarrollador-edit
+  namespace: equipo-api
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+subjects:
+  - kind: ServiceAccount
+    name: desarrollador
+    namespace: equipo-api

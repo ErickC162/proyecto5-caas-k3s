@@ -1,0 +1,10 @@
+# Un namespace por equipo de desarrollo
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: equipo-web
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: equipo-api

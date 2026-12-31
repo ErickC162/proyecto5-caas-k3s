@@ -1,0 +1,75 @@
+# Aplicación del equipo web: página estática servida por nginx
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-html
+  namespace: equipo-web
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="es">
+      <head>
+        <meta charset="utf-8">
+        <title>Portal AndesDev</title>
+      </head>
+      <body>
+        <h1>Portal AndesDev</h1>
+        <p>Aplicación del equipo web, desplegada en K3s.</p>
+      </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+  namespace: equipo-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: portal
+  template:
+    metadata:
+      labels:
+        app: portal
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: nginx:1.30.9-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: html
+          configMap:
+            name: portal-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal
+  namespace: equipo-web
+spec:
+  type: NodePort
+  selector:
+    app: portal
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
