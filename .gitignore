@@ -1,0 +1,26 @@
+# Credenciales: nunca se suben
+*kubeconfig*
+k3s.yaml
+token
+*.token
+.env
+*.env
+*.pem
+*.key
+*.crt
+id_rsa*
+id_ed25519*
+
+# Respaldos y máquinas virtuales
+respaldos/
+*.tar.gz
+*.ova
+*.ovf
+*.vdi
+*.vmdk
+*.iso
+
+# Archivos temporales
+~$*
+.DS_Store
+Thumbs.db
